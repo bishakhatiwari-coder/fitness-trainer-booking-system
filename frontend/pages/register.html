@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="register">
+  <div id="siteNavbar"></div>
+  <main class="container">
+    <div class="auth-wrapper card">
+      <h1 style="font-size:2.2rem;margin-bottom:0.35rem;">Create User Account</h1>
+      <p class="trainer-meta" style="margin-bottom:1.25rem;">Book verified fitness trainers and manage your sessions.</p>
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name *</label>
+          <input class="form-control" id="regName" type="text" required placeholder="e.g. Rahul Das">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address *</label>
+          <input class="form-control" id="regEmail" type="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPhone">Phone Number *</label>
+          <input class="form-control" id="regPhone" type="tel" required placeholder="9876543210">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regGoal">Primary Fitness Goal</label>
+          <input class="form-control" id="regGoal" type="text" placeholder="e.g. Fat loss, Yoga flexibility, Strength">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password (min 6 characters) *</label>
+          <input class="form-control" id="regPassword" type="password" required minlength="6">
+        </div>
+        <div class="form-error" id="registerError"></div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+      <p class="trainer-meta" style="margin-top:1rem;text-align:center;">
+        Already have an account? <a href="/pages/login.html" style="color:var(--accent-lime);font-weight:700;">Log in</a>
+        • <a href="/pages/trainer-register.html" style="color:var(--accent-coral);font-weight:700;">Register as Trainer</a>
+      </p>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

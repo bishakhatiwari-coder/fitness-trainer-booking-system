@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="user-dashboard">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link active" href="/pages/user-dashboard.html">Overview</a>
+      <a class="sidebar-link" href="/pages/trainers.html">Find Trainers</a>
+      <a class="sidebar-link" href="/pages/my-bookings.html">My Bookings</a>
+      <a class="sidebar-link" href="/pages/reviews.html">My Reviews</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+      <a class="sidebar-link" href="/pages/user-profile.html">Profile & Complaints</a>
+    </aside>
+
+    <div>
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Welcome, <span id="dashUserName">Member</span></h1>
+          <p class="section-subtitle">Track upcoming sessions, simulated payments, and reminders.</p>
+        </div>
+        <a class="btn btn-primary" href="/pages/trainers.html">+ Book New Session</a>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1.75rem;">
+        <div class="kpi-card"><div class="trainer-meta">Upcoming Sessions</div><div class="kpi-value" id="kpiUpcoming">0</div></div>
+        <div class="kpi-card"><div class="trainer-meta">Completed Sessions</div><div class="kpi-value" id="kpiCompleted">0</div></div>
+        <div class="kpi-card"><div class="trainer-meta">Unread Alerts</div><div class="kpi-value" id="kpiUnread">0</div></div>
+        <div class="kpi-card"><div class="trainer-meta">Pending Reviews</div><div class="kpi-value" id="kpiPendingReviews">0</div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h2 style="font-size:1.6rem;margin:0;">Upcoming Bookings</h2>
+          <a class="btn btn-outline btn-sm" href="/pages/my-bookings.html">View All →</a>
+        </div>
+        <div id="dashUpcomingList"></div>
+      </div>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/user-pages.js"></script>
+</body>
+</html>

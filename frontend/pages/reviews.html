@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratings & Reviews — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="reviews">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link" href="/pages/user-dashboard.html">Overview</a>
+      <a class="sidebar-link" href="/pages/trainers.html">Find Trainers</a>
+      <a class="sidebar-link" href="/pages/my-bookings.html">My Bookings</a>
+      <a class="sidebar-link active" href="/pages/reviews.html">My Reviews</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+      <a class="sidebar-link" href="/pages/user-profile.html">Profile & Complaints</a>
+    </aside>
+
+    <div class="grid-2" style="align-items:start;">
+      <form class="card" id="reviewForm">
+        <h1 style="font-size:1.85rem;margin-bottom:0.5rem;">Write a Review</h1>
+        <p class="trainer-meta">Only Completed bookings without an existing review are eligible.</p>
+        <div class="form-group">
+          <label class="form-label" for="revBookingSelect">Completed Booking *</label>
+          <select class="form-control" id="revBookingSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="revRating">Rating (1 to 5 Stars) *</label>
+          <select class="form-control" id="revRating" required>
+            <option value="5">★★★★★ (5 — Excellent)</option>
+            <option value="4">★★★★☆ (4 — Very Good)</option>
+            <option value="3">★★★☆☆ (3 — Good)</option>
+            <option value="2">★★☆☆☆ (2 — Fair)</option>
+            <option value="1">★☆☆☆☆ (1 — Poor)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="revComment">Your Review *</label>
+          <textarea class="form-control" id="revComment" rows="4" required minlength="5" placeholder="Share how the session went..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="revSubmitBtn">Submit Review</button>
+      </form>
+
+      <div class="card">
+        <h2 style="font-size:1.65rem;margin-bottom:0.75rem;">My Submitted Reviews</h2>
+        <div id="submittedReviewsList"></div>
+      </div>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/user-pages.js"></script>
+</body>
+</html>

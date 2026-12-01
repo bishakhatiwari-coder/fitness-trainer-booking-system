@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="my-bookings">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link" href="/pages/user-dashboard.html">Overview</a>
+      <a class="sidebar-link" href="/pages/trainers.html">Find Trainers</a>
+      <a class="sidebar-link active" href="/pages/my-bookings.html">My Bookings</a>
+      <a class="sidebar-link" href="/pages/reviews.html">My Reviews</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+      <a class="sidebar-link" href="/pages/user-profile.html">Profile & Complaints</a>
+    </aside>
+
+    <div>
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">My Bookings</h1>
+          <p class="section-subtitle">Cancellation and rescheduling are allowed up to 2 hours before session start.</p>
+        </div>
+        <a class="btn btn-primary" href="/pages/trainers.html">+ Book Session</a>
+      </div>
+
+      <h2 style="font-size:1.55rem;margin-bottom:0.75rem;">Upcoming Bookings</h2>
+      <div id="upcomingBookingsMount" style="margin-bottom:2rem;"></div>
+
+      <h2 style="font-size:1.55rem;margin-bottom:0.75rem;">Previous & Cancelled Bookings</h2>
+      <div id="previousBookingsMount"></div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="rescheduleModal">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <h3 style="margin-bottom:0.5rem;">Reschedule Booking</h3>
+      <p class="trainer-meta">Select another open time slot from this trainer:</p>
+      <div class="form-group">
+        <label class="form-label" for="reschedSlotSelect">Available Slots</label>
+        <select class="form-control" id="reschedSlotSelect"></select>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:0.65rem;">
+        <button type="button" class="btn btn-secondary" id="reschedCancelBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="reschedConfirmBtn">Confirm Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/user-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Trainers — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="trainers">
+  <div id="siteNavbar"></div>
+  <main class="container" style="padding:2rem 1.25rem;">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Search Verified Trainers</h1>
+        <p class="section-subtitle" id="trainerResultCount">Loading trainers...</p>
+      </div>
+    </div>
+
+    <form class="card" id="trainerFilterForm" style="margin-bottom:1.75rem;">
+      <div class="grid-4">
+        <div class="form-group">
+          <label class="form-label" for="filterQuery">Search</label>
+          <input class="form-control" id="filterQuery" type="text" placeholder="Name, city, skill...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="filterSpec">Specialization</label>
+          <select class="form-control" id="filterSpec">
+            <option value="">All</option>
+            <option value="Yoga">Yoga</option>
+            <option value="Weight Loss">Weight Loss</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Muscle Building">Muscle Building</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="filterMode">Training Mode</label>
+          <select class="form-control" id="filterMode">
+            <option value="">Any Mode</option>
+            <option value="Online">Online</option>
+            <option value="In-person">In-person</option>
+            <option value="Both">Both</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="filterDate">Availability Date</label>
+          <input class="form-control" id="filterDate" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="filterMinFee">Min Fee (₹)</label>
+          <input class="form-control" id="filterMinFee" type="number" min="0" placeholder="300">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="filterMaxFee">Max Fee (₹)</label>
+          <input class="form-control" id="filterMaxFee" type="number" min="0" placeholder="1500">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="filterExp">Min Experience (Yrs)</label>
+          <input class="form-control" id="filterExp" type="number" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="filterSort">Sort By</label>
+          <select class="form-control" id="filterSort">
+            <option value="rating_desc">Highest Rated</option>
+            <option value="fee_asc">Fee: Low to High</option>
+            <option value="fee_desc">Fee: High to Low</option>
+            <option value="experience_desc">Most Experienced</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button type="submit" class="btn btn-primary">Apply Filters</button>
+        <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset</button>
+      </div>
+    </form>
+
+    <div id="trainersGrid" class="grid-3"></div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/trainers.js"></script>
+</body>
+</html>

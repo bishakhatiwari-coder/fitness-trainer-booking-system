@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer Registration — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="trainer-register">
+  <div id="siteNavbar"></div>
+  <main class="container" style="padding:2rem 1.25rem;">
+    <div class="card" style="max-width:760px;margin:0 auto;">
+      <span class="badge badge-warning">Initial Status: Pending Admin Verification</span>
+      <h1 style="font-size:2.3rem;margin:0.5rem 0 0.35rem;">Become a Fitness Trainer</h1>
+      <p class="trainer-meta" style="margin-bottom:1.35rem;">Create your coaching profile. Once verified by an admin, clients can search and book your slots.</p>
+      <form id="trainerRegisterForm" novalidate>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="tName">Full Name *</label>
+            <input class="form-control" id="tName" type="text" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tEmail">Email Address *</label>
+            <input class="form-control" id="tEmail" type="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tPhone">Phone Number *</label>
+            <input class="form-control" id="tPhone" type="tel" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tPassword">Password (min 6 chars) *</label>
+            <input class="form-control" id="tPassword" type="password" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tSpec">Specialization *</label>
+            <select class="form-control" id="tSpec" required>
+              <option value="Yoga">Yoga</option>
+              <option value="Weight Loss">Weight Loss</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Muscle Building">Muscle Building</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tMode">Training Mode *</label>
+            <select class="form-control" id="tMode" required>
+              <option value="Both">Both (Online & In-person)</option>
+              <option value="Online">Online</option>
+              <option value="In-person">In-person</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tExp">Experience (Years) *</label>
+            <input class="form-control" id="tExp" type="number" min="0" max="60" value="3" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tFee">Session Fee (₹) *</label>
+            <input class="form-control" id="tFee" type="number" min="100" max="50000" value="600" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tQual">Qualifications *</label>
+            <input class="form-control" id="tQual" type="text" required placeholder="e.g. B.P.Ed., M.Sc. Sports Science">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tCerts">Certifications</label>
+            <input class="form-control" id="tCerts" type="text" placeholder="e.g. ACE CPT, RYT-500">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tLocation">City / Location</label>
+            <input class="form-control" id="tLocation" type="text" placeholder="e.g. Bengaluru">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tPhotoUrl">Profile Photo URL (Optional)</label>
+            <input class="form-control" id="tPhotoUrl" type="url" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tBio">Coaching Bio</label>
+          <textarea class="form-control" id="tBio" rows="3" placeholder="Describe your training style and client outcomes..."></textarea>
+        </div>
+        <div class="form-error" id="trainerRegError"></div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Trainer Registration</button>
+      </form>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer Bookings — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="trainer-bookings">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link" href="/pages/trainer-dashboard.html">Overview</a>
+      <a class="sidebar-link" href="/pages/trainer-profile.html">Profile & Photo</a>
+      <a class="sidebar-link" href="/pages/trainer-availability.html">Availability Slots</a>
+      <a class="sidebar-link active" href="/pages/trainer-bookings.html">Client Sessions</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+    </aside>
+
+    <div>
+      <h1 class="section-title" style="margin-bottom:1.25rem;">Client Training Sessions</h1>
+      <h2 style="font-size:1.55rem;margin-bottom:0.75rem;">Upcoming Sessions</h2>
+      <div id="tBookingsUpcoming" style="margin-bottom:2rem;"></div>
+
+      <h2 style="font-size:1.55rem;margin-bottom:0.75rem;">Completed & Cancelled Sessions</h2>
+      <div id="tBookingsPrevious"></div>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/trainer-pages.js"></script>
+</body>
+</html>

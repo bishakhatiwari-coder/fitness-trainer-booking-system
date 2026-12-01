@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Availability — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="trainer-availability">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link" href="/pages/trainer-dashboard.html">Overview</a>
+      <a class="sidebar-link" href="/pages/trainer-profile.html">Profile & Photo</a>
+      <a class="sidebar-link active" href="/pages/trainer-availability.html">Availability Slots</a>
+      <a class="sidebar-link" href="/pages/trainer-bookings.html">Client Sessions</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+    </aside>
+
+    <div>
+      <form class="card" id="addSlotForm" style="margin-bottom:1.5rem;">
+        <h1 style="font-size:1.85rem;margin-bottom:0.4rem;">Add Availability Slot</h1>
+        <p class="trainer-meta">Past dates, invalid ranges, overlapping slots, and booking conflicts are rejected automatically.</p>
+        <div class="grid-4" style="align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="slotDate">Date *</label>
+            <input class="form-control" id="slotDate" type="date" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="slotStart">Start Time *</label>
+            <input class="form-control" id="slotStart" type="time" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="slotEnd">End Time *</label>
+            <input class="form-control" id="slotEnd" type="time" required>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Slot</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time Window</th>
+              <th>Status</th>
+              <th>Booking ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="slotsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="editSlotModal">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <h3 style="margin-bottom:0.75rem;">Edit Availability Slot</h3>
+      <div class="form-group">
+        <label class="form-label" for="editSlotDate">Date</label>
+        <input class="form-control" id="editSlotDate" type="date">
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="editSlotStart">Start Time</label>
+          <input class="form-control" id="editSlotStart" type="time">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editSlotEnd">End Time</label>
+          <input class="form-control" id="editSlotEnd" type="time">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="editSlotStatus">Status</label>
+        <select class="form-control" id="editSlotStatus">
+          <option value="Available">Available</option>
+          <option value="Blocked">Blocked</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:0.65rem;">
+        <button type="button" class="btn btn-secondary" id="editSlotCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="editSlotSave">Save Slot</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/trainer-pages.js"></script>
+</body>
+</html>

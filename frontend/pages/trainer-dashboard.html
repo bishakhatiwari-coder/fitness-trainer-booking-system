@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer Dashboard — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="trainer-dashboard">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link active" href="/pages/trainer-dashboard.html">Overview</a>
+      <a class="sidebar-link" href="/pages/trainer-profile.html">Profile & Photo</a>
+      <a class="sidebar-link" href="/pages/trainer-availability.html">Availability Slots</a>
+      <a class="sidebar-link" href="/pages/trainer-bookings.html">Client Sessions</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+    </aside>
+
+    <div>
+      <div class="alert alert-warning" id="tPendingBanner" style="display:none;">
+        <strong>Verification Pending:</strong> Your trainer profile is awaiting Administrator verification before appearing in public search.
+      </div>
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Coach <span id="tDashName">Dashboard</span></h1>
+          <div id="tVerificationBadge"></div>
+        </div>
+        <a class="btn btn-primary" href="/pages/trainer-availability.html">+ Add Availability Slot</a>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1.75rem;">
+        <div class="kpi-card"><div class="trainer-meta">Upcoming Sessions</div><div class="kpi-value" id="tKpiUpcoming">0</div></div>
+        <div class="kpi-card"><div class="trainer-meta">Completed Sessions</div><div class="kpi-value" id="tKpiCompleted">0</div></div>
+        <div class="kpi-card"><div class="trainer-meta">Open Slots</div><div class="kpi-value" id="tKpiSlots">0</div></div>
+        <div class="kpi-card"><div class="trainer-meta">Average Rating</div><div class="kpi-value" id="tKpiRating">0.0</div></div>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+            <h2 style="font-size:1.55rem;margin:0;">Upcoming Client Bookings</h2>
+            <a class="btn btn-outline btn-sm" href="/pages/trainer-bookings.html">Manage →</a>
+          </div>
+          <div id="tUpcomingMount"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.55rem;margin-bottom:0.85rem;">Recent Client Reviews</h2>
+          <div id="tReviewsMount"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/trainer-pages.js"></script>
+</body>
+</html>

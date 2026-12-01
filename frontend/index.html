@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FTBS — Fitness Trainer Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="siteNavbar"></div>
+
+  <main>
+    <!-- Hero & Quick Search -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-badge">Verified Coaching • Real-Time Slot Locking</span>
+            <h1>Train Smarter With <span class="hero-accent">Verified</span> Fitness Coaches</h1>
+            <p class="hero-lead">
+              Browse certified specialists in Yoga, Weight Loss, Cardio, and Muscle Building. Check transparent fees, inspect real reviews, pick an open time slot, and book in seconds.
+            </p>
+            <div class="interest-strip" aria-label="Popular Training Interests">
+              <button type="button" class="interest-chip" data-spec="Yoga">🧘 Yoga</button>
+              <button type="button" class="interest-chip" data-spec="Weight Loss">🔥 Weight Loss</button>
+              <button type="button" class="interest-chip" data-spec="Cardio">⚡ Cardio</button>
+              <button type="button" class="interest-chip" data-spec="Muscle Building">🏋️ Muscle Building</button>
+              <button type="button" class="interest-chip" data-spec="Other">✨ Other / Mobility</button>
+            </div>
+          </div>
+
+          <div class="search-bar-card">
+            <h2 style="font-size:1.55rem;margin-bottom:0.8rem;">Quick Trainer Search</h2>
+            <form id="heroSearchForm">
+              <div class="form-group">
+                <label class="form-label" for="heroQuery">Search by name, city, or certification</label>
+                <input class="form-control" id="heroQuery" type="text" placeholder="e.g. Yoga, Bengaluru, NSCA...">
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="heroSpec">Specialization</label>
+                  <select class="form-control" id="heroSpec">
+                    <option value="">All Specializations</option>
+                    <option value="Yoga">Yoga</option>
+                    <option value="Weight Loss">Weight Loss</option>
+                    <option value="Cardio">Cardio</option>
+                    <option value="Muscle Building">Muscle Building</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="heroMode">Training Mode</label>
+                  <select class="form-control" id="heroMode">
+                    <option value="">Any Mode</option>
+                    <option value="Online">Online</option>
+                    <option value="In-person">In-person</option>
+                    <option value="Both">Both</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Find Available Trainers</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="counters-grid">
+          <div class="counter-card">
+            <div class="counter-value" id="counterTrainers">-</div>
+            <div class="counter-label">Verified Trainers</div>
+          </div>
+          <div class="counter-card">
+            <div class="counter-value" id="counterSpecs">5</div>
+            <div class="counter-label">Core Specializations</div>
+          </div>
+          <div class="counter-card">
+            <div class="counter-value" id="counterModes">Online / Local</div>
+            <div class="counter-label">Flexible Training Modes</div>
+          </div>
+          <div class="counter-card">
+            <div class="counter-value" id="counterRule">2-Hour</div>
+            <div class="counter-label">Cancellation Notice Rule</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Direct calendar-first scheduling without endless back-and-forth messaging.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge badge-lime">Step 01</span>
+            <h3 style="margin-top:0.75rem;">Filter & Compare Coaches</h3>
+            <p class="trainer-meta">Filter by specialization, training mode (Online / In-person), experience, fee range, and open dates.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-coral">Step 02</span>
+            <h3 style="margin-top:0.75rem;">Pick Date & Open Slot</h3>
+            <p class="trainer-meta">Select a real-time available time slot. Database transactions prevent double or overlapping bookings.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-info">Step 03</span>
+            <h3 style="margin-top:0.75rem;">Confirm & Train</h3>
+            <p class="trainer-meta">Receive your unique FTBS booking ID, complete simulated payment with receipt, and track progress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Trainers -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Verified Trainers</h2>
+            <p class="section-subtitle">Transparent pricing, verified credentials, and live weekly availability.</p>
+          </div>
+          <a class="btn btn-secondary" href="/pages/trainers.html">Explore All Trainers →</a>
+        </div>
+        <div id="featuredTrainersGrid" class="grid-3">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Trust Our Trainers -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Why Trust Our Trainers</h2>
+            <p class="section-subtitle">Every profile goes through admin verification before appearing in search results.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <h3>Admin-Verified Credentials</h3>
+            <p class="trainer-meta">Qualifications, certifications, and years of coaching experience are reviewed prior to approval.</p>
+          </div>
+          <div class="card">
+            <h3>Upfront ₹300–₹1500 Fees</h3>
+            <p class="trainer-meta">Clear per-session pricing with zero hidden charges and printable simulated payment receipts.</p>
+          </div>
+          <div class="card">
+            <h3>Authentic Client Reviews</h3>
+            <p class="trainer-meta">Only clients with Completed sessions can submit one verified 1–5 star rating per booking.</p>
+          </div>
+          <div class="card">
+            <h3>Flexible Rescheduling</h3>
+            <p class="trainer-meta">Reschedule to open slots or cancel up to 2 hours before your scheduled session start time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Client Testimonials</h2>
+            <p class="section-subtitle">Verified feedback from completed FTBS training sessions.</p>
+          </div>
+        </div>
+        <div id="testimonialsGrid" class="grid-3">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

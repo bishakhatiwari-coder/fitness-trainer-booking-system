@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="user-profile">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link" href="/pages/user-dashboard.html">Overview</a>
+      <a class="sidebar-link" href="/pages/trainers.html">Find Trainers</a>
+      <a class="sidebar-link" href="/pages/my-bookings.html">My Bookings</a>
+      <a class="sidebar-link" href="/pages/reviews.html">My Reviews</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+      <a class="sidebar-link active" href="/pages/user-profile.html">Profile & Complaints</a>
+    </aside>
+
+    <div class="grid-2" style="align-items:start;">
+      <form class="card" id="userProfileForm">
+        <h1 style="font-size:1.85rem;margin-bottom:0.85rem;">Personal Profile</h1>
+        <div class="form-group">
+          <label class="form-label" for="profName">Full Name *</label>
+          <input class="form-control" id="profName" type="text" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profEmail">Email (Read-only)</label>
+          <input class="form-control" id="profEmail" type="email" disabled>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profPhone">Phone Number *</label>
+          <input class="form-control" id="profPhone" type="tel" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profGoal">Fitness Goal</label>
+          <input class="form-control" id="profGoal" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profBio">Bio</label>
+          <textarea class="form-control" id="profBio" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Profile</button>
+      </form>
+
+      <div>
+        <form class="card" id="complaintForm" style="margin-bottom:1.25rem;">
+          <h2 style="font-size:1.65rem;margin-bottom:0.75rem;">Submit a Complaint / Support Ticket</h2>
+          <div class="form-group">
+            <label class="form-label" for="compBookingId">Related Booking (Optional)</label>
+            <select class="form-control" id="compBookingId"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="compSubject">Subject *</label>
+            <input class="form-control" id="compSubject" type="text" required placeholder="Brief summary of issue">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="compDesc">Description *</label>
+            <textarea class="form-control" id="compDesc" rows="3" required placeholder="Describe what happened..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-coral btn-block">Submit Complaint</button>
+        </form>
+
+        <div class="card">
+          <h2 style="font-size:1.55rem;margin-bottom:0.75rem;">My Submitted Complaints</h2>
+          <div id="complaintsList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/user-pages.js"></script>
+</body>
+</html>

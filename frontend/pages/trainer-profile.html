@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer Profile Management — FTBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="trainer-profile">
+  <div id="siteNavbar"></div>
+  <main class="container dashboard-layout">
+    <aside class="sidebar-nav">
+      <a class="sidebar-link" href="/pages/trainer-dashboard.html">Overview</a>
+      <a class="sidebar-link active" href="/pages/trainer-profile.html">Profile & Photo</a>
+      <a class="sidebar-link" href="/pages/trainer-availability.html">Availability Slots</a>
+      <a class="sidebar-link" href="/pages/trainer-bookings.html">Client Sessions</a>
+      <a class="sidebar-link" href="/pages/notifications.html">Notifications</a>
+    </aside>
+
+    <div class="grid-2" style="grid-template-columns:1.6fr 1fr;align-items:start;">
+      <form class="card" id="trainerProfileForm">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h1 style="font-size:1.85rem;margin:0;">Trainer Profile Details</h1>
+          <div id="tpVerifStatus"></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="tpName">Full Name *</label>
+            <input class="form-control" id="tpName" type="text" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpPhone">Phone *</label>
+            <input class="form-control" id="tpPhone" type="tel" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpSpec">Specialization *</label>
+            <select class="form-control" id="tpSpec">
+              <option value="Yoga">Yoga</option>
+              <option value="Weight Loss">Weight Loss</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Muscle Building">Muscle Building</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpMode">Training Mode *</label>
+            <select class="form-control" id="tpMode">
+              <option value="Both">Both</option>
+              <option value="Online">Online</option>
+              <option value="In-person">In-person</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpExp">Experience (Years) *</label>
+            <input class="form-control" id="tpExp" type="number" min="0" max="60" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpFee">Session Fee (₹) *</label>
+            <input class="form-control" id="tpFee" type="number" min="100" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpQual">Qualifications *</label>
+            <input class="form-control" id="tpQual" type="text" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpCerts">Certifications</label>
+            <input class="form-control" id="tpCerts" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpLocation">Location</label>
+            <input class="form-control" id="tpLocation" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tpPhotoUrl">Photo URL (Preferred for cloud deploy)</label>
+            <input class="form-control" id="tpPhotoUrl" type="text">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tpBio">Bio</label>
+          <textarea class="form-control" id="tpBio" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Profile Changes</button>
+      </form>
+
+      <form class="card" id="trainerPhotoForm">
+        <h2 style="font-size:1.55rem;margin-bottom:0.75rem;">Profile Photo</h2>
+        <img id="tpPhotoPreview" src="/assets/default-avatar.svg" alt="Trainer Preview"
+             style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:1rem;"
+             onerror="this.src='/assets/default-avatar.svg'">
+        <div class="form-group">
+          <label class="form-label" for="tpPhotoFile">Upload Local Image (PNG/JPG/WEBP, max 5MB)</label>
+          <input class="form-control" id="tpPhotoFile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif">
+        </div>
+        <button type="submit" class="btn btn-secondary btn-block">Upload Photo</button>
+      </form>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/trainer-pages.js"></script>
+</body>
+</html>
