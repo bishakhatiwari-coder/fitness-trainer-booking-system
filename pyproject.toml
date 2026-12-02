@@ -1,7 +1,14 @@
 [project]
 name = "fitness-trainer-booking-system"
 version = "1.0.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask==3.0.3",
+    "Werkzeug==3.0.4",
+    "PyMySQL==1.1.1",
+    "python-dotenv==1.0.1",
+    "gunicorn==23.0.0"
+]
 
 [tool.vercel]
-app = "backend.app:app"
+entrypoint = "backend.app:app"
