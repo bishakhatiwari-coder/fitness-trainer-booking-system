@@ -34,14 +34,13 @@ def create_app(test_config: dict = None) -> Flask:
 
     if test_config:
         flask_app.config.update(test_config)
+    upload_folder = flask_app.config["UPLOAD_FOLDER"]
 
- upload_folder = flask_app.config["UPLOAD_FOLDER"]
+    if os.environ.get("VERCEL"):
+        upload_folder = "/tmp/ftbs_uploads"
 
-if os.environ.get("VERCEL"):
-    upload_folder = "/tmp/ftbs_uploads"
-
-flask_app.config["UPLOAD_FOLDER"] = upload_folder
-Path(upload_folder).mkdir(parents=True, exist_ok=True)
+    flask_app.config["UPLOAD_FOLDER"] = upload_folder
+    Path(upload_folder).mkdir(parents=True, exist_ok=True)
 
     with flask_app.app_context():
         init_db(auto_seed=flask_app.config.get("AUTO_SEED", True))
