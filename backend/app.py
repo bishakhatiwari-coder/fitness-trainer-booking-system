@@ -1,5 +1,5 @@
 """Flask application factory, frontend static/page serving, and API wiring."""
-
+import os
 import logging
 import sys
 from pathlib import Path
@@ -35,7 +35,13 @@ def create_app(test_config: dict = None) -> Flask:
     if test_config:
         flask_app.config.update(test_config)
 
-    Path(flask_app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
+ upload_folder = flask_app.config["UPLOAD_FOLDER"]
+
+if os.environ.get("VERCEL"):
+    upload_folder = "/tmp/ftbs_uploads"
+
+flask_app.config["UPLOAD_FOLDER"] = upload_folder
+Path(upload_folder).mkdir(parents=True, exist_ok=True)
 
     with flask_app.app_context():
         init_db(auto_seed=flask_app.config.get("AUTO_SEED", True))
