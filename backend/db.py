@@ -241,6 +241,7 @@ def _open_raw_connection() -> tuple[Any, str]:
             charset="utf8mb4",
             cursorclass=pymysql.cursors.DictCursor,
             autocommit=False,
+            ssl={"fake_flag_to_enable_tls":True},
         )
         return conn, "mysql"
 
